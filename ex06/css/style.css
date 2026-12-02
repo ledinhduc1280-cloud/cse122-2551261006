@@ -1,0 +1,59 @@
+body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 17px;
+    }
+
+
+    .khung {
+      width: 755px;
+      margin: 30px auto;
+      padding: 25px 15px 30px 15px;
+      background-color: #f9f1e0;
+      overflow: hidden;         
+    }
+
+
+    h1 {
+      text-align: center;
+      color: #e8531a;
+      font-size: 28px;
+      margin: 0 0 20px 0;
+    }
+
+  
+    img {
+      float: left;
+      width: 180px;
+      margin: 30px 0 0 10px;
+    }
+
+    table {
+      float: right;
+      width: 505px;
+      border-collapse: collapse;      
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+   
+    th {
+      background-color: #e8531a;
+      color: white;
+      text-align: left;
+      padding: 10px 15px;
+    }
+
+   
+    td {
+      padding: 9px 15px;
+      border-bottom: 1px solid #eadfcb;
+    }
+
+    
+    tr:nth-child(odd)  { background-color: white; }
+    tr:nth-child(even) { background-color: #fbf6ec; }
+
+   
+    th:first-child, td:first-child {
+      text-align: center;
+      width: 60px;
+    }
