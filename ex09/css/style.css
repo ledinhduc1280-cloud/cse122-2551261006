@@ -1,0 +1,87 @@
+ body {
+      font-family: Arial, sans-serif;
+      background: #eef1f8;    
+      padding: 40px 20px;
+    }
+
+    
+    .cv {
+      display: flex;            
+      max-width: 730px;
+      margin: 0 auto;           
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;       
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    
+    .left {
+      width: 237px;
+      padding: 30px 18px;
+      color: white;
+      background: linear-gradient(#0a66c8, #003a85); 
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 15px;      
+      background: white;
+      color: #0a66c8;
+      border-radius: 50%;      
+      font-size: 34px;
+      font-weight: bold;
+      text-align: center;
+      line-height: 92px;       
+    }
+
+    .left h2 {
+      text-align: center;
+      margin: 0;
+    }
+
+    .left .role {
+      text-align: center;
+      font-size: 13px;
+      margin: 5px 0 25px;
+    }
+
+    .left p {
+      font-size: 14px;
+      margin: 12px 0;
+    }
+
+    
+    .right {
+      flex: 1;                  
+      padding: 20px 28px;
+    }
+
+    .right h3 {
+      color: #0a66c8;
+      border-bottom: 2px solid #e3e8f4; 
+      padding-bottom: 6px;
+      margin: 18px 0 10px;
+    }
+
+    .right p {
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    
+    .skill {
+      display: inline-block;  
+      background: #e3eefc;
+      color: #0a66c8;
+      padding: 6px 16px;
+      border-radius: 20px;     
+      font-size: 13px;
+      margin: 0 6px 6px 0;
+    }
+
+    a {
+      color: #0a66c8;
+    }
