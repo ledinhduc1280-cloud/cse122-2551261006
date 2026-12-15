@@ -1,0 +1,174 @@
+:root {
+  --mau-chinh: #0f766e;
+  --mau-chinh-dam: #0d5e58;
+  --mau-nen-trang: #f1f5f9;
+  --mau-the: #ffffff;
+  --mau-chu: #1e293b;
+  --mau-nhan: #334155;
+  --mau-vien: #cbd5e1;
+  --mau-nut-phu: #e2e8f0;
+  --mau-nut-phu-hover: #cbd5e1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--mau-nen-trang);
+  color: var(--mau-chu);
+  line-height: 1.5;
+}
+
+.khung-trang {
+  padding: 40px 16px;
+}
+
+.the-form {
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  background-color: var(--mau-the);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+}
+
+.the-form header {
+  background-color: var(--mau-chinh);
+  color: #ffffff;
+  padding: 20px 26px;
+}
+
+.the-form header h1 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.the-form header p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.92;
+}
+
+.noi-dung-form {
+  padding: 24px 26px;
+}
+
+.dong-2-cot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.nhom-truong {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.dong-2-cot .nhom-truong {
+  margin-bottom: 0;
+}
+
+.nhom-truong label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mau-nhan);
+  margin-bottom: 6px;
+}
+
+.nhom-truong input,
+.nhom-truong select,
+.nhom-truong textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--mau-vien);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--mau-chu);
+  background-color: #ffffff;
+}
+
+.nhom-truong input:focus,
+.nhom-truong select:focus,
+.nhom-truong textarea:focus {
+  outline: none;
+  border-color: var(--mau-chinh);
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18);
+}
+
+.nhom-truong textarea {
+  resize: vertical;
+}
+
+.nhom-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.nhom-checkbox input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--mau-chinh);
+  cursor: pointer;
+}
+
+.nhom-checkbox label {
+  font-size: 14px;
+  color: var(--mau-nhan);
+  cursor: pointer;
+}
+
+.nhom-nut {
+  display: flex;
+  gap: 12px;
+}
+
+.nut {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nut-gui {
+  background-color: var(--mau-chinh);
+  color: #ffffff;
+}
+
+.nut-gui:hover {
+  background-color: var(--mau-chinh-dam);
+}
+
+.nut-nhap-lai {
+  background-color: var(--mau-nut-phu);
+  color: var(--mau-nhan);
+}
+
+.nut-nhap-lai:hover {
+  background-color: var(--mau-nut-phu-hover);
+}
+
+@media (max-width: 600px) {
+  .dong-2-cot {
+    grid-template-columns: 1fr;
+  }
+
+  .the-form header,
+  .noi-dung-form {
+    padding: 18px;
+  }
+}
