@@ -1,0 +1,81 @@
+:root {
+  --mau-nen: #0f172a;
+  --mau-the: #1e293b;
+  --mau-chu: #e2e8f0;
+  --mau-mo-ta: #94a3b8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--mau-nen);
+  color: var(--mau-chu);
+  padding: 36px 20px;
+}
+
+.thu-vien {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.tieu-de {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.tieu-de h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: var(--mau-chu);
+}
+
+.tieu-de p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mau-mo-ta);
+}
+
+.luoi-anh {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+figure {
+  margin: 0;
+  background-color: var(--mau-the);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+figure img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+figcaption {
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--mau-chu);
+}
+
+@media (max-width: 768px) {
+  .luoi-anh {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .luoi-anh {
+    grid-template-columns: 1fr;
+  }
+}
