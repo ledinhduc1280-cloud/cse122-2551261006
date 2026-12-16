@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ứng dụng In lịch tờ theo Ngày – Tháng – Năm</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="calendar-wrapper">
+    <section class="calendar-sheet" id="calendar-result" aria-live="polite" aria-label="Tờ lịch hiển thị">
+      <div class="calendar-year" id="calendar-year">2026</div>
+      <div class="calendar-month" id="calendar-month">Tháng 12</div>
+      <div class="calendar-day" id="calendar-day">24</div>
+      <div class="calendar-weekday" id="calendar-weekday">Thứ năm</div>
+    </section>
+
+    <p class="greeting-text" id="greeting-text" aria-live="polite">Chào buổi sáng!</p>
+
+    <form class="calendar-form" id="calendar-form" aria-describedby="greeting-text">
+      <div class="field-group">
+        <label for="day-input">Ngày</label>
+        <input type="number" id="day-input" name="day" min="1" max="31" value="24" required aria-required="true" autocomplete="off">
+      </div>
+
+      <div class="field-group">
+        <label for="month-input">Tháng</label>
+        <input type="number" id="month-input" name="month" min="1" max="12" value="12" required aria-required="true" autocomplete="off">
+      </div>
+
+      <div class="field-group">
+        <label for="year-input">Năm</label>
+        <input type="number" id="year-input" name="year" min="1" max="9999" value="2026" required aria-required="true" autocomplete="off">
+      </div>
+
+      <button type="submit" class="print-btn">In lịch</button>
+    </form>
+
+    <p class="error-message" id="error-message" role="alert" hidden></p>
+
+    <footer class="page-footer">
+      <p>Lê Đình Đức · MSSV: 2551261006 · CSE122</p>
+    </footer>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
