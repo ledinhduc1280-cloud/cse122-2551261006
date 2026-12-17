@@ -130,3 +130,130 @@ body {
 .add-btn:hover {
   background-color: var(--color-primary-hover);
 }
+
+.add-btn:focus-visible,
+.todo-toggle:focus-visible,
+.delete-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px dashed var(--color-row-border);
+}
+
+.todo-toggle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.todo-check {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: 1.5px solid #c4b5fd;
+  border-radius: 5px;
+  background-color: #ffffff;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.todo-item.done .todo-check {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.todo-title {
+  overflow-wrap: anywhere;
+}
+
+.todo-item.done .todo-title {
+  text-decoration: line-through;
+  color: var(--color-done);
+}
+
+.delete-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 5px 12px;
+  background-color: var(--color-delete-bg);
+  color: var(--color-delete-fg);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.delete-btn:hover {
+  background-color: var(--color-delete-bg-hover);
+}
+
+.todo-stats {
+  margin: 16px 0 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+.noscript-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--color-delete-fg);
+  text-align: center;
+}
+
+.page-footer {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.page-footer p {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .todo-header,
+  .todo-body {
+    padding: 16px;
+  }
+
+  .todo-form {
+    flex-direction: column;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .add-btn,
+  .todo-check,
+  .delete-btn {
+    transition: none;
+  }
+}
