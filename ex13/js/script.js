@@ -1,11 +1,11 @@
 function getGreetingByHour(hour) {
   if (hour < 12) {
-    return "Chào buổi sáng";
+    return "Chào buổi sáng!";
   }
   if (hour <= 17) {
-    return "Chào buổi chiều";
+    return "Chào buổi chiều!";
   }
-  return "Chào buổi tối";
+  return "Chào buổi tối!";
 }
 
 function toDigitImage(digit) {
@@ -14,8 +14,18 @@ function toDigitImage(digit) {
 
 function setDigit(elementId, digit) {
   const imgEl = document.getElementById(elementId);
+  if (!imgEl) {
+    return;
+  }
+
+  const nextDigit = String(digit);
+  if (imgEl.dataset.digit === nextDigit) {
+    return;
+  }
+
+  imgEl.dataset.digit = nextDigit;
   imgEl.src = toDigitImage(digit);
-  imgEl.alt = String(digit);
+  imgEl.alt = nextDigit;
 }
 
 function updateClock() {
@@ -32,10 +42,19 @@ function updateClock() {
   setDigit("sec-ones", seconds % 10);
 
   const greetingEl = document.getElementById("clock-greeting");
-  greetingEl.textContent = getGreetingByHour(hours);
+  if (greetingEl) {
+    const nextGreeting = getGreetingByHour(hours);
+    if (greetingEl.textContent !== nextGreeting) {
+      greetingEl.textContent = nextGreeting;
+    }
+  }
 }
 
 document.addEventListener("DOMContentLoaded", function () {
   updateClock();
-  setInterval(updateClock, 1000);
+  const delayToNextSecond = 1000 - new Date().getMilliseconds();
+  setTimeout(function () {
+    updateClock();
+    setInterval(updateClock, 1000);
+  }, delayToNextSecond);
 });
