@@ -4,6 +4,8 @@
   "private": true,
   "description": "Bài tập thực hành Phát triển ứng dụng Web cơ bản (CSE122)",
   "scripts": {
-    "serve": "npx serve ."
+    "serve": "npx serve .",
+    "lint": "npx htmlhint ex16/index.html && npx eslint ex16/js/script.js",
+    "format": "npx prettier --write \"ex16/**/*.{html,css,js}\""
   }
 }
