@@ -58,3 +58,79 @@ const applyFieldState = (inputEl, feedbackEl, result) => {
   feedbackEl.classList.toggle("is-valid", result.valid);
   feedbackEl.classList.toggle("is-invalid", !result.valid);
 };
+
+document.addEventListener("DOMContentLoaded", () => {
+  const formEl = document.getElementById("register-form");
+  const fullNameEl = document.getElementById("full-name");
+  const emailEl = document.getElementById("email");
+  const passwordEl = document.getElementById("password");
+  const confirmPasswordEl = document.getElementById("confirm-password");
+  const statusEl = document.getElementById("form-status");
+
+  if (!formEl || !fullNameEl || !emailEl || !passwordEl || !confirmPasswordEl || !statusEl) {
+    return;
+  }
+
+  const fields = [
+    {
+      input: fullNameEl,
+      feedback: document.getElementById("full-name-feedback"),
+      validate: (val) => validateFullName(val)
+    },
+    {
+      input: emailEl,
+      feedback: document.getElementById("email-feedback"),
+      validate: (val) => validateEmail(val)
+    },
+    {
+      input: passwordEl,
+      feedback: document.getElementById("password-feedback"),
+      validate: (val) => validatePassword(val)
+    },
+    {
+      input: confirmPasswordEl,
+      feedback: document.getElementById("confirm-password-feedback"),
+      validate: (val) => validateConfirmPassword(val, passwordEl.value)
+    }
+  ].filter((field) => field.feedback !== null);
+
+  const validateSingleField = (field) => {
+    const result = field.validate(field.input.value);
+    applyFieldState(field.input, field.feedback, result);
+    return result.valid;
+  };
+
+  fields.forEach((field) => {
+    field.input.addEventListener("input", () => {
+      validateSingleField(field);
+      if (field.input === passwordEl && confirmPasswordEl.value.length > 0) {
+        const confirmField = fields.find((item) => item.input === confirmPasswordEl);
+        if (confirmField) {
+          validateSingleField(confirmField);
+        }
+      }
+      statusEl.hidden = true;
+    });
+  });
+
+  formEl.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const outcomes = fields.map((field) => ({
+      field,
+      valid: validateSingleField(field)
+    }));
+
+    const firstInvalid = outcomes.find((item) => !item.valid);
+    statusEl.hidden = false;
+
+    if (firstInvalid) {
+      statusEl.textContent = "✗ Vui lòng kiểm tra lại các trường thông tin chưa hợp lệ.";
+      statusEl.className = "form-status is-invalid";
+      firstInvalid.field.input.focus();
+      return;
+    }
+
+    statusEl.textContent = "✓ Đăng ký tài khoản thành công!";
+    statusEl.className = "form-status is-valid";
+  });
+});
