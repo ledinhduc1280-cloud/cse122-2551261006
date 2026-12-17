@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Máy tính bỏ túi đơn giản — Calculator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Máy tính bỏ túi đơn giản</h1>
+  </header>
+
+  <main class="page-main">
+    <section class="calculator" aria-label="Máy tính bỏ túi">
+      <div class="calculator-display" aria-live="polite">
+        <div class="calculator-expression" id="calculator-expression">&nbsp;</div>
+        <div class="calculator-result" id="calculator-result">0</div>
+      </div>
+
+      <div class="calculator-keys" id="calculator-keys" role="group" aria-label="Bàn phím máy tính">
+        <button type="button" class="key-btn key-clear" data-action="clear" aria-label="Xóa tất cả">C</button>
+        <button type="button" class="key-btn key-operator" data-action="parens" aria-label="Dấu ngoặc">( )</button>
+        <button type="button" class="key-btn key-operator" data-value="%" aria-label="Phần trăm hoặc chia lấy dư">%</button>
+        <button type="button" class="key-btn key-operator" data-value="÷" aria-label="Chia">÷</button>
+
+        <button type="button" class="key-btn key-number" data-value="7">7</button>
+        <button type="button" class="key-btn key-number" data-value="8">8</button>
+        <button type="button" class="key-btn key-number" data-value="9">9</button>
+        <button type="button" class="key-btn key-operator" data-value="×" aria-label="Nhân">×</button>
+
+        <button type="button" class="key-btn key-number" data-value="4">4</button>
+        <button type="button" class="key-btn key-number" data-value="5">5</button>
+        <button type="button" class="key-btn key-number" data-value="6">6</button>
+        <button type="button" class="key-btn key-operator" data-value="−" aria-label="Trừ">−</button>
+
+        <button type="button" class="key-btn key-number" data-value="1">1</button>
+        <button type="button" class="key-btn key-number" data-value="2">2</button>
+        <button type="button" class="key-btn key-number" data-value="3">3</button>
+        <button type="button" class="key-btn key-operator" data-value="+" aria-label="Cộng">+</button>
+
+        <button type="button" class="key-btn key-number key-zero" data-value="0">0</button>
+        <button type="button" class="key-btn key-number" data-value="." aria-label="Dấu chấm thập phân">.</button>
+        <button type="button" class="key-btn key-equals" data-action="equals" aria-label="Tính kết quả">=</button>
+      </div>
+    </section>
+
+    <noscript>
+      <p class="noscript-note">Vui lòng bật JavaScript để thực hiện các phép tính trên máy tính bỏ túi.</p>
+    </noscript>
+  </main>
+
+  <footer class="page-footer">
+    <p>Lê Đình Đức · MSSV: 2551261006 · CSE122</p>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
