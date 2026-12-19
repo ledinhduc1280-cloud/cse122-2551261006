@@ -8,7 +8,7 @@
   --color-title-shadow-primary: rgba(201, 162, 39, 0.35);
   --color-title-shadow-soft: rgba(0, 0, 0, 0.16);
   --color-border-dashed: #E07B00;
-  --color-keyword: #dc2626;
+  --color-keyword: #C62828;
   --color-note-bg: #fff7ed;
   --color-card-shadow: rgba(0, 0, 0, 0.08);
   --color-image-shadow: rgba(0, 0, 0, 0.18);
@@ -20,6 +20,7 @@
     --color-surface: #1e293b;
     --color-text: #e2e8f0;
     --color-muted: #94a3b8;
+    --color-keyword: #f87171;
     --color-note-bg: #172554;
     --color-card-shadow: rgba(0, 0, 0, 0.35);
     --color-image-shadow: rgba(0, 0, 0, 0.45);
@@ -112,10 +113,6 @@ body {
 }
 
 .place-keyword {
-  padding: 0;
-  border: none;
-  background: transparent;
-  font: inherit;
   font-weight: 700;
   color: var(--color-keyword);
   cursor: pointer;
