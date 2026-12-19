@@ -66,3 +66,117 @@ body {
   font-size: 22px;
   font-weight: 700;
 }
+
+.theme-switch {
+  position: relative;
+  width: 64px;
+  height: 32px;
+  padding: 4px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-switch-off);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease;
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+body.dark-mode .theme-switch {
+  background-color: var(--color-accent);
+}
+
+.switch-thumb {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-thumb);
+  box-shadow: 0 2px 6px var(--color-thumb-shadow);
+  transition: transform 0.25s ease;
+}
+
+body.dark-mode .switch-thumb {
+  transform: translateX(32px);
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.info-card {
+  padding: 18px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-card);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.info-card h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-accent);
+  transition: color 0.25s ease;
+}
+
+.info-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text);
+  transition: color 0.25s ease;
+}
+
+.theme-status {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: var(--color-muted);
+  transition: color 0.25s ease;
+}
+
+.noscript-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--color-error);
+}
+
+.page-footer {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-muted);
+  transition: color 0.25s ease;
+}
+
+.page-footer p {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .theme-header h1 {
+    font-size: 19px;
+  }
+
+  .info-card {
+    padding: 15px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .theme-header,
+  .theme-switch,
+  .switch-thumb,
+  .info-card,
+  .info-card h2,
+  .info-card p,
+  .theme-status,
+  .page-footer {
+    transition: none;
+  }
+}
