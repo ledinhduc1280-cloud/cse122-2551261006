@@ -25,10 +25,39 @@
         <span class="switch-thumb" aria-hidden="true"></span>
       </button>
     </header>
+
+    <main class="theme-main">
+      <section class="feature-list" aria-label="Các kỹ thuật áp dụng">
+        <article class="info-card">
+          <h2>Biến CSS (CSS Variables)</h2>
+          <p>Toàn bộ màu sắc được khai báo trong :root và ghi đè bằng class .dark-mode.</p>
+        </article>
+
+        <article class="info-card">
+          <h2>Chuyển đổi bằng JavaScript</h2>
+          <p>Nút gạt thêm/bỏ class .dark-mode trên &lt;body&gt; — mọi thành phần tự đổi màu.</p>
+        </article>
+
+        <article class="info-card">
+          <h2>Chuyển màu mượt</h2>
+          <p>Dùng transition để màu nền và chữ chuyển dần, không bị giật.</p>
+        </article>
+      </section>
+
+      <p class="theme-status" id="theme-status" aria-live="polite">
+        Đây là giao diện ở chế độ SÁNG (mặc định).
+      </p>
+
+      <noscript>
+        <p class="noscript-note">Vui lòng bật JavaScript để sử dụng nút gạt chuyển chế độ Sáng / Tối.</p>
+      </noscript>
+    </main>
   </div>
 
   <footer class="page-footer">
     <p>Lê Đình Đức · MSSV: 2551261006 · CSE122</p>
   </footer>
+
+  <script src="js/script.js" defer></script>
 </body>
 </html>
