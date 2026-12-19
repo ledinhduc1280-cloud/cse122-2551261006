@@ -5,7 +5,7 @@
   "description": "Bài tập thực hành Phát triển ứng dụng Web cơ bản (CSE122)",
   "scripts": {
     "serve": "npx serve .",
-    "lint": "npx htmlhint ex21/index.html && npx eslint ex21/js/main.js",
-    "format": "npx prettier --write \"ex21/**/*.{html,css,js}\""
+    "lint": "npx htmlhint ex22/index.html && npx eslint ex22/js/script.js",
+    "format": "npx prettier --write \"ex22/**/*.{html,css,js}\""
   }
 }
