@@ -133,3 +133,124 @@ body {
   outline: 2px solid var(--color-white);
   outline-offset: 2px;
 }
+
+.portal-main {
+  grid-area: main;
+  padding: 24px 28px;
+}
+
+.topic-heading {
+  margin: 0 0 14px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-red);
+}
+
+.topic-highlights {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background-color: var(--color-highlight-bg);
+  color: var(--color-highlight-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.topic-intro {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.topic-preview {
+  padding: 20px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background-color: var(--color-preview-bg);
+  text-align: center;
+}
+
+.preview-org {
+  margin: 0 0 6px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.preview-welcome {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.portal-ads {
+  grid-area: qc;
+  padding: 18px 16px;
+  border-left: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ad-card {
+  margin: 0;
+}
+
+.ad-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+}
+
+.ad-card figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.page-footer {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.page-footer p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .portal-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "banner"
+      "menu"
+      "main"
+      "qc";
+  }
+
+  .portal-menu ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .portal-ads {
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .ad-card {
+    max-width: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-link {
+    transition: none;
+  }
+}
