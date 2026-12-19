@@ -3,21 +3,20 @@
 ## 1. Giới thiệu
 Repository lưu trữ mã nguồn thực hành môn **Phát triển ứng dụng web cơ bản (CSE122)** theo chuẩn HTML5 ngữ nghĩa, CSS3 tách biệt và JavaScript hiện đại (`index.html`, `css/style.css`, `js/main.js`, `images/`).
 
-## 2. Bài 19 — Trang địa danh “Mũi Né – Huyền bí và quyến rũ”
-- **Thư mục:** `ex19/`
-  - `ex19/index.html`: Cấu trúc HTML5 ngữ nghĩa (`<main>`, `<article>`, `<figure>`, `<figcaption>`, `<section>`, `<header>`, `<footer>` ở cấp `<body>`), bổ sung `<meta name="description">` và `<script defer src="js/main.js"></script>`.
-  - `ex19/css/style.css`: Bố cục lưới 2 cột `300px 1fr`, tiêu đề `#C9A227` có bóng đổ kép (`text-shadow`), khung viền nét đứt `2px dashed #E07B00`, từ khóa địa danh `#dc2626`, giữ nguyên mã màu đặc tả qua biến `:root` và hỗ trợ responsive `@media (max-width: 720px)`.
-  - `ex19/js/main.js`: Tương tác hiển thị thông tin tóm tắt khi bấm vào từ khóa địa danh (`Phan Thiết`, `Hòn Rơm`) bằng `const`, arrow functions và `addEventListener`.
-  - `ex19/images/muine.jpg`: Ảnh đồi cát Mũi Né giữ nguyên tỉ lệ tự nhiên (`height: auto`).
-  - `ex19/images/preview.png`: Ảnh chụp giao diện minh họa.
-- **Tệp cấu hình chung ở thư mục gốc:** `.editorconfig`, `.prettierrc`, `package.json`.
+## 2. Bài 20 — Phòng thí nghiệm hiệu ứng ảnh với CSS3 & SVG Filter
+- **Thư mục:** `ex20/`
+  - `ex20/index.html`: Cấu trúc HTML5 ngữ nghĩa (`<header>`, `<main>`, `<section>`, `<figure>`, `<figcaption>`, `<footer>`), bộ lọc SVG `<filter id="song">` (`feTurbulence` + `feDisplacementMap`), 13 nút hiệu ứng (`Gray`, `Xray`, `Invert`, `FlipH`, `FlipV`, `Glow`, `Shadow`, `Bold Shadow`, `DropShadow`, `Blur`, `Wave`, `Mask`, `Alpha`) và `<script defer src="js/main.js"></script>`.
+  - `ex20/css/style.css`: Khung trưng bày `#1c2226` bo góc `12px`, dòng chữ ánh kim *“Special For You”* bằng `background-clip: text` + `linear-gradient`, nút đang chọn `#0d6efd`, toàn bộ màu khai báo trong `:root`, `transition` mượt kèm `@media (prefers-reduced-motion: reduce)`.
+  - `ex20/js/main.js`: Xử lý chuyển đổi 13 hiệu ứng bằng event delegation trên `#filter-bar`, cập nhật `aria-pressed` và vùng thông báo `aria-live="polite"`.
+  - `ex20/images/hoahong.gif` & `ex20/images/preview.png`: Ảnh minh họa hoa hồng và ảnh chụp giao diện kết quả.
+- **Quy ước đặt tên lớp CSS (tiếng Anh tương ứng đặc tả):** `.showcase-frame` (`.khung-anh`), `.filter-bar` (`.thanh-nut`).
 
-![Giao diện Bài 19 — Mũi Né](ex19/images/preview.png)
+![Giao diện Bài 20 — Phòng thí nghiệm hiệu ứng ảnh](ex20/images/preview.png)
 
 ## 3. Công nghệ sử dụng
-- **HTML5**: Thẻ ngữ nghĩa (`<main>`, `<article>`, `<figure>`, `<figcaption>`, `<section>`, `<header>`, `<footer>`), `<meta name="viewport">`, `<meta name="description">`, `defer`.
-- **CSS3**: CSS Grid (`300px 1fr`), `text-shadow`, `box-shadow`, `border: 2px dashed`, biến CSS (`:root`), `@media (prefers-color-scheme: dark)`, Responsive Web Design (`@media (max-width: 720px)`).
-- **JavaScript (ES6+)**: `const`, arrow functions, `addEventListener`, `Array.from()`, `forEach`.
+- **HTML5**: Thẻ ngữ nghĩa (`<main>`, `<header>`, `<article>`, `<section>`, `<figure>`, `<figcaption>`, `<footer>`), `<meta name="viewport">`, `<meta name="description">`, SVG `<filter>`, `defer`.
+- **CSS3**: `filter` (`grayscale`, `invert`, `drop-shadow`, `blur`, `opacity`, `url(#song)`), `transform` (`scaleX(-1)`, `scaleY(-1)`), `mask-image`, `background-clip: text`, biến CSS (`:root`), `prefers-reduced-motion`, Responsive (`@media`).
+- **JavaScript (ES6+)**: `const`, arrow functions, `Array.from()`, `.map()`, `.filter()`, `.find()`, event delegation với `addEventListener`.
 
 ## 4. Yêu cầu môi trường & Cách sử dụng
 - **Yêu cầu môi trường:** `Node.js >= 18` (để chạy `npx serve`, `lint`, `format`).
@@ -29,7 +28,7 @@ cd cse122-2551261006
 npm run serve
 ```
 
-Mở trình duyệt tại `http://localhost:3000/ex19/` (hoặc mở `ex19/index.html` bằng **Live Server**). Có thể kiểm tra chuẩn mã nguồn và định dạng qua `npm run lint` và `npm run format` (đồng bộ với `.editorconfig` và `.prettierrc`). Các bài tập khác trong môn học được tổ chức ở từng thư mục độc lập trong cùng repository.
+Mở trình duyệt tại `http://localhost:3000/ex20/` (hoặc mở `ex20/index.html` bằng **Live Server**). Có thể kiểm tra chuẩn mã nguồn và định dạng qua `npm run lint` và `npm run format` (đồng bộ với `.editorconfig` và `.prettierrc`). Các bài tập khác trong môn học được tổ chức ở từng thư mục độc lập trong cùng repository.
 
 ## 5. Thông tin tác giả
 - **Họ và tên**: Lê Đình Đức
