@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light;
+  --club-max-width: 720px;
+  --club-focus-ring: #198754;
+  --club-footer-color: #64748b;
+  --club-footer-border: #e2e8f0;
+  --club-card-radius: 12px;
+  --club-card-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+}
+
+.club-card {
+  max-width: var(--club-max-width);
+  border-radius: var(--club-card-radius);
+  box-shadow: var(--club-card-shadow);
+  overflow: hidden;
+}
+
+.club-footer {
+  max-width: var(--club-max-width);
+  padding-top: 14px;
+  border-top: 1px solid var(--club-footer-border);
+  color: var(--club-footer-color);
+  font-size: 0.875rem;
+}
+
+.btn-solid {
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.btn-solid:active {
+  transform: translateY(1px);
+}
+
+.btn-solid:focus-visible,
+.form-control:focus-visible,
+.radio:focus-visible,
+.check:focus-visible {
+  outline: 2px solid var(--club-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .club-card .card-body {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .club-footer {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-solid {
+    transition: none;
+  }
+
+  .btn-solid:active {
+    transform: none;
+  }
+}
