@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Form đăng ký Câu lạc bộ Lập trình Web được thiết kế bằng Bootstrap 6, CSS tùy biến và JavaScript kiểm tra hợp lệ."
+    />
+    <meta name="theme-color" content="#198754" />
+    <meta property="og:title" content="Đăng ký Câu lạc bộ Lập trình Web" />
+    <meta
+      property="og:description"
+      content="Biểu mẫu đăng ký thành viên CLB Lập trình Web sử dụng Bootstrap 6."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23198754'/%3E%3Ctext x='16' y='21' font-size='14' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23fff'%3EW%3C/text%3E%3C/svg%3E"
+    />
+    <title>Đăng ký Câu lạc bộ Lập trình Web</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="bg-1 py-7">
+    <main class="container">
+      <section class="card club-card shadow-sm mx-auto" aria-labelledby="formHeading">
+        <header class="card-header bg-success fg-contrast-success fw-bold fs-lg">
+          <h1 id="formHeading" class="fs-lg fw-bold mb-0">
+            Đăng ký Câu lạc bộ Lập trình Web
+          </h1>
+        </header>
+
+        <div class="card-body p-7">
+          <noscript>
+            <p class="alert theme-secondary mb-4" role="status">
+              Vui lòng bật JavaScript để gửi đăng ký và hiển thị kết quả xác nhận.
+            </p>
+          </noscript>
+
+          <form id="frmClb" class="row g-5" data-bs-validate></form>
+
+          <div
+            id="ketQua"
+            class="alert theme-success mt-5 mb-0 d-none"
+            role="alert"
+            aria-live="polite"
+          ></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="club-footer mx-auto mt-5 text-center">
+      <p class="mb-0">Lê Đình Đức · MSSV: 2551261006 · CSE122</p>
+    </footer>
+
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+    ></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
