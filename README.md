@@ -1,23 +1,22 @@
 # Bài tập thực hành Lập trình Web cơ bản (CSE122)
 
 ## 1. Giới thiệu
-Repository lưu trữ mã nguồn thực hành môn **Phát triển ứng dụng web cơ bản (CSE122)** theo chuẩn HTML5 ngữ nghĩa và CSS3 thuần hiện đại (`index.html`, `css/style.css`).
+Repository lưu trữ mã nguồn thực hành môn **Phát triển ứng dụng web cơ bản (CSE122)** theo chuẩn HTML5 ngữ nghĩa, CSS3/Bootstrap 6 và JavaScript ES6+ (`index.html`, `css/style.css`, `js/script.js`).
 
-## 2. Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table)
-- **Thư mục:** `ex24/`
-  - `ex24/index.html`: Cấu trúc HTML5 ngữ nghĩa (`<header>`, `<main>`, `<section class="pricing-grid">`, 3 thẻ `<article class="plan">` với gói giữa `<article class="plan hot">`, `<footer>`), khai báo `<meta name="viewport">`, `<meta name="description">` và `<meta name="theme-color">` cho Light/Dark mode.
-  - `ex24/css/style.css`: Dùng hoàn toàn **CSS thuần (không nạp Bootstrap)**; khai báo `color-scheme: light dark;` và toàn bộ màu sắc/bóng đổ trong `:root` (kèm `@media (prefers-color-scheme: dark)`). Lưới 3 cột `repeat(3, 1fr)` với ba thẻ cao bằng nhau nhờ Flexbox dọc (`flex-direction: column`) và `ul.plan-features { flex: 1; }` giúp 3 nút nằm thẳng hàng ở đáy. Gói nổi bật `.plan.hot` ở giữa được nhấn mạnh bằng `border: 2px solid #4f46e5`, `transform: translateY(-10px)` và `box-shadow` màu `rgba(79, 70, 229, 0.22)`.
-  - `docs/ex24-preview.png`: Ảnh chụp giao diện minh họa đặt tách riêng khỏi thư mục bài làm `ex24/`.
-- **Chi tiết nội dung theo đề cập nhật (10/12/2026):**
-  - **Starter (`CƠ BẢN`):** `0 đ` — `12 bài HTML/CSS`, `Video hướng dẫn`, `Hỗ trợ qua email`, nút `Bắt đầu`.
-  - **Pro (`PHỔ BIẾN NHẤT` — `.plan.hot`):** `499 k/tháng` — `30 bài HTML/CSS/JS`, `Bootstrap 6`, `Chấm bài + phản hồi`, `Hỗ trợ 1-1`, nút `Đăng ký ngay` (`#4f46e5`, chữ trắng).
-  - **Team (`NÂNG CAO`):** `1.2 tr/tháng` — `Mọi quyền lợi gói Pro`, `Dự án nhóm`, `Mentor riêng`, nút `Liên hệ`.
+## 2. Bài 26 — Form đăng ký CLB Lập trình Web với Bootstrap 6
+- **Thư mục:** `ex26/`
+  - `ex26/index.html`: Thẻ `<body class="bg-1 py-7">` chứa `<main class="container">` và thẻ biểu mẫu `.card.club-card.shadow-sm.mx-auto`. Tiêu đề `.card-header.bg-success.fg-contrast-success.fw-bold.fs-lg` hiển thị *"Đăng ký Câu lạc bộ Lập trình Web"*. Biểu mẫu `<form id="frmClb" class="row g-5" data-bs-validate>` bố trí 6 hàng dùng `.md:col-6`, `.col-12`, `.form-field`, `<select class="form-control">`, radio `.radio` nằm ngang trong `.d-flex.flex-wrap.gap-7`, checkbox `.check`, nút `.btn-solid.theme-secondary` / `.btn-solid.theme-success` và hộp kết quả `#ketQua.alert.theme-success.d-none`. Đã bổ sung `theme-color`, SVG favicon, Open Graph metadata và `<noscript>`.
+  - `ex26/css/style.css`: Khai báo `.club-card` (`max-width: 720px`), biến `:root`, căn lề `.club-footer`, `:focus-visible`, hiệu ứng `.btn-solid:active`, `@media (max-width: 768px)` / `576px` và `@media (prefers-reduced-motion: reduce)`.
+  - `ex26/js/script.js`: Lắng nghe sự kiện `submit` (`preventDefault()`, chuẩn hóa khoảng trắng đầu/cuối, kiểm tra `checkValidity()` + `reportValidity()`), hiển thị thông báo vào `#ketQua` theo mẫu `Đăng ký thành công: Họ tên (Mã SV - Lớp) | Kỹ năng: ...` bằng `textContent` và ẩn lại hộp kết quả khi bấm **Nhập lại** (`reset`).
+  - `docs/ex26-preview.png`: Ảnh chụp giao diện minh họa tách riêng khỏi thư mục bài làm `ex26/`.
 
-![Giao diện Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp](docs/ex24-preview.png)
+![Giao diện Bài 26 — Form đăng ký CLB Lập trình Web với Bootstrap 6](docs/ex26-preview.png)
 
 ## 3. Công nghệ sử dụng
-- **HTML5**: Thẻ ngữ nghĩa (`<header>`, `<main>`, `<section>`, `<article>`, `<ul>`, `<footer>`), `<meta name="viewport">`, `<meta name="description">`, `<meta name="theme-color">`.
-- **CSS3**: CSS Custom Properties (`:root` + `color-scheme: light dark`), CSS Grid (`repeat(3, 1fr)`), Flexbox dọc (`flex: 1`), `transform: translateY(-10px)`, `@media (prefers-reduced-motion: reduce)`, Responsive (`@media (max-width: 768px)` chuyển về 1 cột và bỏ `translateY` của gói Pro).
+- **HTML5**: Thẻ ngữ nghĩa (`<header>`, `<main>`, `<section>`, `<form>`, `<footer>`), `<meta name="description">`, `<meta name="theme-color">`, Open Graph, `data-bs-validate`, `aria-live="polite"`, `<noscript>`.
+- **Bootstrap 6 (`6.0.0-alpha.2`)**: Nạp CSS từ CDN và nạp `bootstrap.bundle.min.js` dạng **ES module** (`type="module"`); dùng lớp lưới v6 (`.md:col-6`, `.g-5`, `.p-7`, `.gap-7`), `.form-field`, `<select class="form-control">`, `.radio`, `.check`, `.btn-solid.theme-success`.
+- **CSS3**: CSS Custom Properties (`:root`), `:focus-visible`, `@media (max-width: 768px)`, `@media (prefers-reduced-motion: reduce)`.
+- **JavaScript (ES6+)**: `"use strict"`, `const`, arrow functions, `checkValidity()`, `reportValidity()`, `textContent`, `addEventListener`.
 
 ## 4. Yêu cầu môi trường & Cách sử dụng
 - **Yêu cầu môi trường:** `Node.js >= 18` (để chạy `npx serve`, `lint`, `format`).
@@ -29,14 +28,17 @@ cd cse122-2551261006
 npm run serve
 ```
 
-Mở trình duyệt tại `http://localhost:3000/ex24/` (hoặc mở `ex24/index.html` bằng **Live Server**). Có thể kiểm tra chuẩn mã nguồn và định dạng qua `npm run lint` và `npm run format` (đồng bộ với `.editorconfig` và `.prettierrc`). Các bài tập khác trong môn học được tổ chức ở từng thư mục độc lập trong cùng repository.
+Mở trình duyệt tại `http://localhost:3000/ex26/` (hoặc mở `ex26/index.html` bằng **Live Server**). Có thể kiểm tra chuẩn mã nguồn và định dạng qua `npm run lint` và `npm run format` (đồng bộ với `.editorconfig` và `.prettierrc`). Các bài tập khác trong môn học được tổ chức ở từng thư mục độc lập trong cùng repository.
 
 ## 5. Kiểm thử
-- [x] **Hiển thị Desktop (`1080×680`)**: Kiểm tra bằng Microsoft Edge headless — hiển thị đúng 3 cột đều nhau, thẻ `Pro` ở giữa có viền `2px solid #4f46e5`, nâng `translateY(-10px)` với bóng đổ `rgba(79, 70, 229, 0.22)`, 3 nút bấm (`Bắt đầu`, `Đăng ký ngay`, `Liên hệ`) thẳng hàng ngang ở đáy, footer căn thẳng với mép lưới chính.
-- [x] **Hiển thị Mobile (`480×1320`)**: Kiểm tra bằng Microsoft Edge headless — lưới tự động thu về 1 cột ở ngưỡng `<= 768px` và bỏ `translateY(-10px)` của gói `Pro`, không tràn ngang.
-- [x] **Trợ năng & Tương tác**: Hỗ trợ `:focus-visible` rõ nét khi điều hướng bàn phím qua từng nút và tôn trọng `@media (prefers-reduced-motion: reduce)`.
+- [x] **Hiển thị Desktop (`1280×860`)**: Kiểm tra bằng Microsoft Edge headless — card rộng tối đa `720px` căn giữa, header xanh lá, lưới 2 cột `.md:col-6` ở 2 hàng đầu, 3 radio xếp ngang, checkbox và 2 nút căn phải nằm gọn, footer thẳng mép dưới card.
+- [x] **Hiển thị Mobile (`480×1180`)**: Kiểm tra bằng Microsoft Edge headless — lưới tự động chuyển 1 cột dưới `768px`, `scrollWidth (481) <= innerWidth (496)` không tràn ngang.
+- [x] **Kiểm thử JavaScript (`frmClb` & `ketQua`)**: Xác nhận khi bỏ trống trường bắt buộc hộp `#ketQua` giữ nguyên `d-none`; khi nhập hợp lệ và gửi, `#ketQua` bỏ `d-none` và hiển thị đúng chuỗi `Đăng ký thành công: Lê Đình Đức (2551261006 - 64CNTT1) | Kỹ năng: Bootstrap 6`; khi bấm **Nhập lại** (`reset`), `#ketQua` ẩn trở lại.
 
 ## 6. Thông tin tác giả
 - **Họ và tên**: Lê Đình Đức
 - **Mã sinh viên**: 2551261006
 - **Lớp**: 67TTNT01 - Trường Đại học Thủy Lợi
+
+## 7. Giấy phép
+Mã nguồn phục vụ học tập môn CSE122, phát hành theo giấy phép **MIT License**.
