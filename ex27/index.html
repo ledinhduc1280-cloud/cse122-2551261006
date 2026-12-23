@@ -221,5 +221,24 @@
       type="module"
       src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
     ></script>
+    <script type="module">
+      const detailDialog = document.getElementById("md");
+      const dialogTitle = document.getElementById("mdTitle");
+      const dialogBody = document.getElementById("mdBody");
+
+      if (detailDialog && dialogTitle && dialogBody) {
+        detailDialog.addEventListener("show.bs.dialog", (event) => {
+          const trigger = event.relatedTarget;
+          if (!trigger) {
+            return;
+          }
+
+          dialogTitle.textContent =
+            trigger.dataset.title || "Chi tiết địa danh";
+          dialogBody.textContent =
+            trigger.dataset.info || "Thông tin chi tiết đang được cập nhật.";
+        });
+      }
+    </script>
   </body>
 </html>
