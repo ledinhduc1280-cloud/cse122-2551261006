@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light dark;
+  --travel-img-height: 175px;
+  --travel-focus-ring: #dc3545;
+  --travel-footer-color: #64748b;
+  --travel-footer-border: #cbd5e1;
+  --travel-card-hover-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --travel-focus-ring: #f87171;
+    --travel-footer-color: #94a3b8;
+    --travel-footer-border: #334155;
+    --travel-card-hover-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.travel-footer {
+  padding-top: 14px;
+  border-top: 1px solid var(--travel-footer-border);
+  color: var(--travel-footer-color);
+  font-size: 0.875rem;
+}
+
+.travel-footer p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
