@@ -28,3 +28,33 @@
   flex-wrap: wrap;
   justify-content: center;
 }
+
+.card-img-top {
+  width: 100%;
+  height: var(--travel-img-height);
+  object-fit: cover;
+  display: block;
+}
+
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--travel-card-hover-shadow);
+}
+
+.btn-solid {
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.btn-solid:active {
+  transform: translateY(1px);
+}
+
+.btn-solid:focus-visible,
+.btn-close:focus-visible {
+  outline: 2px solid var(--travel-focus-ring);
+  outline-offset: 2px;
+}
