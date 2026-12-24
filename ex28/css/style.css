@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light dark;
+  --travel-max-width: 900px;
+  --carousel-img-height: 360px;
+  --travel-focus-ring: #0d6efd;
+  --travel-footer-color: #64748b;
+  --travel-footer-border: #cbd5e1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --travel-focus-ring: #60a5fa;
+    --travel-footer-color: #94a3b8;
+    --travel-footer-border: #334155;
+  }
+}
+
+.container {
+  max-width: var(--travel-max-width);
+}
+
+.travel-footer {
+  padding-top: 14px;
+  border-top: 1px solid var(--travel-footer-border);
+  color: var(--travel-footer-color);
+  font-size: 0.875rem;
+}
+
+.travel-footer p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
