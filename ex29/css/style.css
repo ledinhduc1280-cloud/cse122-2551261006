@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light dark;
+  --grade-max-width: 960px;
+  --grade-focus-ring: #0d6efd;
+  --grade-footer-color: #64748b;
+  --grade-footer-border: #cbd5e1;
+  --grade-card-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grade-focus-ring: #60a5fa;
+    --grade-footer-color: #94a3b8;
+    --grade-footer-border: #334155;
+    --grade-card-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.container {
+  max-width: var(--grade-max-width);
+}
+
+.card {
+  box-shadow: var(--grade-card-shadow);
+}
+
+.grade-footer {
+  padding-top: 14px;
+  border-top: 1px solid var(--grade-footer-border);
+  color: var(--grade-footer-color);
+  font-size: 0.875rem;
+}
+
+.grade-footer p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
