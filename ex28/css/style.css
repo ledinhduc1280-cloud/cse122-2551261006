@@ -52,3 +52,38 @@
   outline: 2px solid var(--travel-focus-ring);
   outline-offset: 2px;
 }
+
+@media (max-width: 768px) {
+  .tab-content {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .carousel-item .position-absolute {
+    width: calc(100% - 2rem);
+    margin-bottom: 2.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .travel-footer {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-inner {
+    scroll-behavior: auto;
+  }
+
+  .nav-pills .nav-link,
+  .carousel-overlay-controls .btn-icon,
+  .tab-pane {
+    transition: none;
+  }
+
+  .nav-pills .nav-link:active,
+  .carousel-overlay-controls .btn-icon:active {
+    transform: none;
+  }
+}
