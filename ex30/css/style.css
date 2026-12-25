@@ -24,3 +24,38 @@
   width: var(--sidebar-width);
   flex-shrink: 0;
 }
+
+.progress {
+  --bs-progress-height: var(--progress-height);
+}
+
+.dashboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--dashboard-footer-border);
+  color: var(--dashboard-footer-color);
+  font-size: 0.875rem;
+}
+
+.sidebar .nav-link,
+.btn-solid {
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease,
+    transform 0.15s ease;
+}
+
+.sidebar .nav-link:hover {
+  opacity: 1;
+}
+
+.btn-solid:active {
+  transform: translateY(1px);
+}
+
+.sidebar .nav-link:focus-visible,
+.btn-solid:focus-visible {
+  outline: 2px solid var(--dashboard-focus-ring);
+  outline-offset: 2px;
+}
