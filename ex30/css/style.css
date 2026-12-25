@@ -59,3 +59,30 @@
   outline: 2px solid var(--dashboard-focus-ring);
   outline-offset: 2px;
 }
+
+@media (max-width: 767.98px) {
+  .sidebar {
+    width: 100%;
+  }
+
+  .sidebar .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar .nav-item {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .nav-link,
+  .btn-solid,
+  .progress-bar {
+    transition: none;
+  }
+
+  .btn-solid:active {
+    transform: none;
+  }
+}
